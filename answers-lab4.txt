@@ -1,0 +1,55 @@
+Question 1 (from Exercise 2):
+
+Compare kern/mpentry.S side by side with boot/boot.S. Bearing in mind that kern/mpentry.S is compiled and linked 
+to run above KERNBASE just like everything else in the kernel, what is the purpose of macro MPBOOTPHYS? 
+Why is it necessary in kern/mpentry.S but not in boot/boot.S? In other words, what could go wrong if it were 
+omitted in kern/mpentry.S? 
+*Hint: recall the differences between the link address and the load address that we have discussed in Lab 1.
+
+    The macro MPBOOTPHYS will convert the virtual address of mpentry to a physical address so that the application 
+    processor can run (this is because the AP is supposed to start running at a physical address). Since boot.s is 
+    directly loaded by the bootloader already at a physical address, there is no need for conversion with use of this 
+    macro here (unlike in mpentry.s, which is linked at a virtual address). If the macro were omitted, it could lead 
+    to a triple fault or a page fault since the AP would try to run at an unmapped virtual address. 
+
+    A link address is a virtual address at which the program is run only after it’s loaded into memory. The load 
+    address is a physical address where the program is loaded into memory. In this case, mpentry.s needs the macro to 
+    get its load address. 
+
+
+Question 2 (from Exercise 5):
+
+It seems that using the big kernel lock guarantees that only one CPU can run the kernel code at a time. 
+Why do we still need separate kernel stacks for each CPU? Describe a scenario in which using a shared kernel
+stack will go wrong, even with the protection of the big kernel lock.
+
+    Each CPU needs its own kernel stack in order to handle context switches and interrupts. That is, each needs to 
+    save its own CPU registers, local variables, and exception handling data. 
+    A scenario where using only one kernel stack could go wrong would be if there is an interrupt during kernel 
+    execution. In this case, the preempted CPU’s data that was previously on the kernel stack would be overwritten 
+    by the CPU that interrupted it. This could cause unpredictable behavior or a triple fault. 
+
+
+Question 3 (from Exercise 6): 
+
+In your implementation of env_run() you should have called lcr3(). Before and after the call to lcr3(), your 
+code makes references (at least it should) to the variable e, the argument to env_run. Upon loading the %cr3 
+register, the addressing context used by the MMU is instantly changed. But a virtual address (namely e) has 
+meaning relative to a given address context–the address context specifies the physical address to which the 
+virtual address maps. Why can the pointer e be dereferenced both before and after the addressing switch?
+
+    Since e is a pointer to a structure that’s in kernel memory, it’s mapped the same for every address space. 
+    When we call lcr3(), this means we change the base address to essentially switch to the environment’s address 
+    space. However, the kernel is still mapped the same even after switching the address space. This is why e can 
+    be dereferenced before and after the switch (the pointer e itself is in kernel space). 
+
+
+Question 4 (from Exercise 6):
+
+Whenever the kernel switches from one environment to another, it must ensure the old environment’s registers are 
+saved so they can be restored properly later. Why? Where does this happen?
+
+    The environment’s registers need to be saved to preserve the CPU state in case of context switches or interrupts. 
+    The program needs to know where to return afterwards. 
+    This saving process happens in the trapframe. It saves the previous CPU state registers (esp, eip, etc.) so 
+    that it can return to the correct point when appropriate. 

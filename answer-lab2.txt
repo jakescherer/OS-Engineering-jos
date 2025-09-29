@@ -1,0 +1,134 @@
+﻿a. What entries (rows) in the page directory have been filled in at this point? What addresses do they map and where do they point? In other words, fill out this table as much as possible:
+
+
+PDE 1023 | VA: 0xffc00000 -> PA: 0x003be000 | Perms: UWP -> Page table for top 4MB of phys memory 
+PDE 1022 | VA: 0xff800000 -> PA: 0x003bf000 | Perms: UWP
+PDE 1021 | VA: 0xff400000 -> PA: 0x003c0000 | Perms: UWP
+PDE 1020 | VA: 0xff000000 -> PA: 0x003c1000 | Perms: UWP
+PDE 1019 | VA: 0xfec00000 -> PA: 0x003c2000 | Perms: UWP
+PDE 1018 | VA: 0xfe800000 -> PA: 0x003c3000 | Perms: UWP
+PDE 1017 | VA: 0xfe400000 -> PA: 0x003c4000 | Perms: UWP
+PDE 1016 | VA: 0xfe000000 -> PA: 0x003c5000 | Perms: UWP
+PDE 1015 | VA: 0xfdc00000 -> PA: 0x003c6000 | Perms: UWP
+PDE 1014 | VA: 0xfd800000 -> PA: 0x003c7000 | Perms: UWP
+PDE 1013 | VA: 0xfd400000 -> PA: 0x003c8000 | Perms: UWP
+PDE 1012 | VA: 0xfd000000 -> PA: 0x003c9000 | Perms: UWP
+PDE 1011 | VA: 0xfcc00000 -> PA: 0x003ca000 | Perms: UWP
+PDE 1010 | VA: 0xfc800000 -> PA: 0x003cb000 | Perms: UWP
+PDE 1009 | VA: 0xfc400000 -> PA: 0x003cc000 | Perms: UWP
+PDE 1008 | VA: 0xfc000000 -> PA: 0x003cd000 | Perms: UWP
+PDE 1007 | VA: 0xfbc00000 -> PA: 0x003ce000 | Perms: UWP
+PDE 1006 | VA: 0xfb800000 -> PA: 0x003cf000 | Perms: UWP
+PDE 1005 | VA: 0xfb400000 -> PA: 0x003d0000 | Perms: UWP
+PDE 1004 | VA: 0xfb000000 -> PA: 0x003d1000 | Perms: UWP
+PDE 1003 | VA: 0xfac00000 -> PA: 0x003d2000 | Perms: UWP
+PDE 1002 | VA: 0xfa800000 -> PA: 0x003d3000 | Perms: UWP
+PDE 1001 | VA: 0xfa400000 -> PA: 0x003d4000 | Perms: UWP
+PDE 1000 | VA: 0xfa000000 -> PA: 0x003d5000 | Perms: UWP
+PDE 999 | VA: 0xf9c00000 -> PA: 0x003d6000 | Perms: UWP
+PDE 998 | VA: 0xf9800000 -> PA: 0x003d7000 | Perms: UWP
+PDE 997 | VA: 0xf9400000 -> PA: 0x003d8000 | Perms: UWP
+PDE 996 | VA: 0xf9000000 -> PA: 0x003d9000 | Perms: UWP
+PDE 995 | VA: 0xf8c00000 -> PA: 0x003da000 | Perms: UWP
+PDE 994 | VA: 0xf8800000 -> PA: 0x003db000 | Perms: UWP
+PDE 993 | VA: 0xf8400000 -> PA: 0x003dc000 | Perms: UWP
+PDE 992 | VA: 0xf8000000 -> PA: 0x003dd000 | Perms: UWP
+PDE 991 | VA: 0xf7c00000 -> PA: 0x003de000 | Perms: UWP
+PDE 990 | VA: 0xf7800000 -> PA: 0x003df000 | Perms: UWP
+PDE 989 | VA: 0xf7400000 -> PA: 0x003e0000 | Perms: UWP
+PDE 988 | VA: 0xf7000000 -> PA: 0x003e1000 | Perms: UWP
+PDE 987 | VA: 0xf6c00000 -> PA: 0x003e2000 | Perms: UWP
+PDE 986 | VA: 0xf6800000 -> PA: 0x003e3000 | Perms: UWP
+PDE 985 | VA: 0xf6400000 -> PA: 0x003e4000 | Perms: UWP
+PDE 984 | VA: 0xf6000000 -> PA: 0x003e5000 | Perms: UWP
+PDE 983 | VA: 0xf5c00000 -> PA: 0x003e6000 | Perms: UWP
+PDE 982 | VA: 0xf5800000 -> PA: 0x003e7000 | Perms: UWP
+PDE 981 | VA: 0xf5400000 -> PA: 0x003e8000 | Perms: UWP
+PDE 980 | VA: 0xf5000000 -> PA: 0x003e9000 | Perms: UWP
+PDE 979 | VA: 0xf4c00000 -> PA: 0x003ea000 | Perms: UWP
+PDE 978 | VA: 0xf4800000 -> PA: 0x003eb000 | Perms: UWP
+PDE 977 | VA: 0xf4400000 -> PA: 0x003ec000 | Perms: UWP
+PDE 976 | VA: 0xf4000000 -> PA: 0x003ed000 | Perms: UWP
+PDE 975 | VA: 0xf3c00000 -> PA: 0x003ee000 | Perms: UWP
+PDE 974 | VA: 0xf3800000 -> PA: 0x003ef000 | Perms: UWP
+PDE 973 | VA: 0xf3400000 -> PA: 0x003f0000 | Perms: UWP
+PDE 972 | VA: 0xf3000000 -> PA: 0x003f1000 | Perms: UWP
+PDE 971 | VA: 0xf2c00000 -> PA: 0x003f2000 | Perms: UWP
+PDE 970 | VA: 0xf2800000 -> PA: 0x003f3000 | Perms: UWP
+PDE 969 | VA: 0xf2400000 -> PA: 0x003f4000 | Perms: UWP
+PDE 968 | VA: 0xf2000000 -> PA: 0x003f5000 | Perms: UWP
+PDE 967 | VA: 0xf1c00000 -> PA: 0x003f6000 | Perms: UWP
+PDE 966 | VA: 0xf1800000 -> PA: 0x003f7000 | Perms: UWP
+PDE 965 | VA: 0xf1400000 -> PA: 0x003f8000 | Perms: UWP
+PDE 964 | VA: 0xf1000000 -> PA: 0x003f9000 | Perms: UWP
+PDE 963 | VA: 0xf0c00000 -> PA: 0x003fa000 | Perms: UWP
+PDE 962 | VA: 0xf0800000 -> PA: 0x003fb000 | Perms: UWP
+PDE 961 | VA: 0xf0400000 -> PA: 0x003fc000 | Perms: UWP
+PDE 960 | VA: 0xf0000000 -> PA: 0x003ff000 | Perms: UWP -> points to KERNBASE (maps to bottom 4 MB of phys memory) 
+PDE 959 | VA: 0xefc00000 -> PA: 0x003fe000 | Perms: UWP
+PDE 957 | VA: 0xef400000 -> PA: 0x00112000 | Perms: U-P
+PDE 956 | VA: 0xef000000 -> PA: 0x003fd000 | Perms: UWP 
+
+
+Addresses above PDE 960 point to kernel space
+Addresses below PDE 960 point to user space
+
+
+
+
+b. We have placed the kernel and user environment in the same address space. Why will user programs not be able to read or write the kernel’s memory? What specific mechanisms protect the kernel memory?
+
+
+        User programs cannot read or write the kernel’s memory due to page table permissions. Kernel pages have PTE_W set to be writable but like PTE_U for user access, ensuring user-level programs cannot access kernel memory. Additionally, Kernel memory is mapped above KERNBASE (0xF0000000), and user programs operate below this range, meaning user
+programs cannot even address kernel memory. This goes along with the idea that the kernel is also in a higher privilege ring (ring 0), but user programs are ring 3 (a lower privilege ring), so they can’t have access. 
+
+
+
+
+c. What is the maximum amount of physical memory that this operating system can support? Why?
+
+
+#define NPDENTRIES        1024                // page directory entries per page directory
+#define NPTENTRIES        1024                // page table entries per page table
+PGSIZE = 4096 bytes => 4kb
+
+
+Each page directory entry (PDE) maps 4MB of memory using page tables.
+There are 1024 PDEs, each pointing to 1024 page table entries (PTEs).
+Each PTE maps a 4KB page.
+1024 * 4kb = 4MB
+1024×4MB=4GB
+
+
+Total addressable physical memory: 4GB
+
+
+We also know that the system is 32 bits and 2 ^ 32 is approximately 4GB. This confirms our answer. 
+
+
+d. How much space overhead is there for managing memory, if we actually had the maximum amount of physical memory? How is this overhead broken down?
+
+
+        Using numbers from the previous question, we have 4KB from the page directory and 4MB from the page tables. 
+4MB + 4KB ~ 4MB of overhead which is nothing compared to the 4GB of addressable space.
+
+
+e. Revisit the page table setup in kern/entry.S and kern/entrypgdir.c. Immediately after we turn on paging, EIP is still a low number (a little over 1MB). At what point do we transition to running at an EIP above KERNBASE? What makes it possible for us to continue executing at a low EIP between when we enable paging and when we begin running at an EIP above KERNBASE? Why is this transition necessary?
+
+
+        Virtual memory??
+The initial page table maps low physical addresses to the same virtual addresses
+
+
+// The entry.S page directory maps the first 4MB of physical memory
+// starting at virtual address KERNBASE (that is, it maps virtual
+// addresses [KERNBASE, KERNBASE+4MB) to physical addresses [0, 4MB)).
+// We choose 4MB because that's how much we can map with one page
+// table and it's enough to get us through early boot.  We also map
+// virtual addresses [0, 4MB) to physical addresses [0, 4MB); this
+// region is critical for a few instructions in entry.S and then we
+// never use it again.
+
+
+The idea of mapping the first 4MB of the RAM to virtual addresses 0x00000000 and 0xf0000000 is what allows us to execute on both low and high addresses. We transition to running at EIP above KERNBASE when we jump to the C code, which is actually linked at address 0xf0100000. 
+When paging is enabled, the EIP does not immediately transition to addresses above kernbase (this is how it continues executing at a low EIP). It maps physical addresses 0 to 4 MB to virtual addresses 0 to 4 MB, which allows all instructions to still be fetched correctly. Then, when the explicit jump to KERNBASE occurs, we map the first 0 to 4 MB to KERNBASE + 4 MB. The transition is necessary because the kernel is designed to run at above KERNBASE.

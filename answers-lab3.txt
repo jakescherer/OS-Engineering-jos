@@ -1,0 +1,21 @@
+1. What is the purpose of having an individual handler function for each exception/interrupt? (i.e., if all exceptions/interrupts were delivered to the same handler, what feature that exists in the current implementation could not be provided?)
+
+It’s useful to have different handlers for different types of exceptions/interrupts because they will need to be handled differently with unique logic (such as a division by zero exception or a page fault). If all exceptions/interrupts were delivered to the same handler, it wouldn’t be possible to efficiently respond to each event since the handler would need to identify the source before dealing with it correctly. Having separate handlers makes the code easier to maintain by isolating the logic for each interrupt, while a single handler would create a larger function that is harder to debug. Individual handlers also make it easier to manage nested interrupts so that higher-priority ones can interrupt lower-priority ones without causing errors or delays.
+
+2. Did you have to do anything to make the user/softint program behave correctly? The grade script expects it to produce a general protection fault (trap 13), but softint’s code says int $14. Why should this produce interrupt vector 13? What happens if the kernel actually allows softint’s int $14 instruction to invoke the kernel’s page fault handler (which is interrupt vector 14)?
+
+I don’t believe I had to do anything extra to make the program work correctly. Since the program is in user mode, it does not have the privileges to directly invoke the page fault handler. This is why, although the instruction specifies interrupt 14, the interrupt raised is interrupt vector 13 instead. Only the kernel (ring 0) can invoke certain privileged interrupts, but an attempt of the user mode (ring 3) to do the same will result in a general protection fault. If the kernel incorrectly allowed the int$14 instruction from user mode to invoke the page fault handler, it could lead to incorrect behavior. 
+
+Extra Credit #1 Questions: 
+
+3. The break point test case will either generate a break point exception or a general protection fault depending on how you initialized the break point entry in the IDT (i.e., your call to SETGATE from trap_init). Why? How do you need to set it up in order to get the breakpoint exception to work as specified above and what incorrect setup would cause it to trigger a general protection fault?
+
+To allow a user process to trigger a breakpoint exception (vector 3), the IDT entry must be set with DPL 3. If the entry is mistakenly set with DPL 0, user code invoking int3 will cause a general protection fault (trap 13) instead. Additionally, the assembly stub must push the trap number in the correct order so that the trap frame’s tf_trapno equals 3; an incorrect order could misinterpret the trap.
+
+4. What do you think is the point of these mechanisms, particularly in light of what the user/softint test program does?
+
+These mechanisms enforce privilege separation and ensure that only intended code can invoke sensitive handlers. For example, the user/softint test deliberately uses int $14. With proper IDT settings, this illegal call (from CPL 3) produces a GP fault, preventing user code from accessing the page fault handler. This design helps protect the kernel from unintended or malicious actions while providing controlled debugging and exception handling.
+
+5. Finally, change debuginfo_eip() in kern/kdebug.c to call user_mem_check() on usd, stabs, and stabstr. If you now run user/breakpoint, you should be able to run backtrace from the kernel monitor and see the backtrace traverse into lib/libmain.c before the kernel panics with a page fault. What causes this page fault? You don’t need to fix it, but you should understand why it happens.
+
+The page fault occurs because the modified debuginfo_eip() function now checks the user-space symbol data (usd, stabs, and stabstr) with user_mem_check(). As the backtrace goes deeper—eventually reaching into lib/libmain.c—the kernel attempts to access memory areas that are not mapped in the user’s address space. This deliberate fault is expected; it demonstrates that our memory-checking mechanism is correctly preventing the kernel from accessing unmapped user memory, thereby revealing the boundary of the valid debug information.
